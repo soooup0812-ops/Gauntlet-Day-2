@@ -1,6 +1,7 @@
 #include "Owned.hpp"
-    
-Owned::Owned(){m_e = new Enemy();}
 
+Owned::Owned() : m_e(new Enemy()) {}
 
-Owned::~Owned(){delete m_e;}
+Owned::~Owned() { delete m_e; }
+
+Enemy* Owned::operator->() const { return m_e; }
